@@ -1,0 +1,41 @@
+# Builds the site for pull requests without deploying it.
+# Keep the build steps in sync with jekyll.yml.
+name: Check pull request build
+
+on:
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request replaces the running check
+concurrency:
+  group: pr-build-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: Update logo from Mastodon instance
+        run: ruby _scripts/update_logo_from_instance.rb
+      - name: Generate author pages
+        run: ruby _scripts/generate_authors.rb
+      - name: Generate team profiles
+        run: ruby _scripts/generate_profiles.rb
+      - name: Build with Jekyll
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+      # Also exercises the upload step used by the deployment; nothing gets published
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          retention-days: 1
