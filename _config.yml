@@ -1,5 +1,5 @@
 ---
-remote_theme: mmistakes/minimal-mistakes@4.27.3
+remote_theme: mmistakes/minimal-mistakes@4.28.1
 show_excerpts: true
 minimal_mistakes_skin: dirt
 title: norden.social
@@ -60,12 +60,11 @@ plugins:
 - jekyll-seo-tag
 - jekyll-octicons
 - jekyll-include-cache
+- jekyll-sitemap
 safe: false
 sass:
   sass_dir: assets/css
   style: compressed
-include:
-- _pages
 exclude:
 - ".sass-cache/"
 - ".jekyll-cache/"
@@ -89,7 +88,7 @@ kramdown:
   smart_quotes: lsquo,rsquo,ldquo,rdquo
   enable_coderay: false
 paginate: 10
-paginate_path: "/page/:num/"
+paginate_path: "/page:num/"
 collections:
   posts:
     output: true

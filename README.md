@@ -7,7 +7,7 @@ The site contains financial reports, status updates, and other information about
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Ruby 3.1 or higher (recommended: Ruby >= 3.2)
+- Ruby 3.4 (see `.ruby-version`)
 - Bundler
 - Git
 
@@ -107,9 +107,9 @@ bundle exec jekyll build
 ## 🔧 Configuration
 
 ### Key settings in `_config.yml`
-- **Theme**: Minimal Mistakes 4.27.3 (remote_theme)
+- **Theme**: Minimal Mistakes 4.28.1 (remote_theme)
 - **Skin**: "dirt" (customizable)
-- **Plugins**: jekyll-feed, jekyll-seo-tag, jekyll-octicons, jekyll-include-cache
+- **Plugins**: jekyll-feed, jekyll-seo-tag, jekyll-octicons, jekyll-include-cache, jekyll-sitemap
 - **Language**: German (de-DE)
 - **Logo**: Automatically updated via script
 

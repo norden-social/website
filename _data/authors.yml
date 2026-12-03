@@ -3,7 +3,7 @@
 Niklas:
   name        : "Niklas Barning"
   bio         : "Vorstand von norden.social e.V."
-  avatar      : "https://niklasbarning.de/wp-content/uploads/sites/2/2025/06/avatar.gif"
+  avatar      : "/assets/img/profiles/barning.jpeg"
   links:
     - label: "Beiträge"
       icon: "fas fa-fw fa-file-alt"

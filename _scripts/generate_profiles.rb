@@ -48,26 +48,21 @@ USERS.each do |user|
       filename = "#{safe_acct}#{ext}"
       target_path = File.join(IMAGES_DIR, filename)
 
+      # Always fetch the current avatar, keep the existing file if that fails
       downloaded = false
-      # Skip download if already present
-      if File.exist?(target_path) && File.size(target_path) > 0
-        downloaded = true
-      else
-        3.times do |i|
-          begin
-            URI.open(avatar_url, redirect: true, open_timeout: 5, read_timeout: 5) do |image|
-              File.open(target_path, 'wb') do |out|
-                out.write(image.read)
-              end
-            end
-            downloaded = true
-            break
-          rescue => e
-            warn "Download attempt "+(i+1).to_s+" failed for #{avatar_url}: #{e.message}"
-            sleep 1
-          end
+      3.times do |i|
+        begin
+          image = URI.open(avatar_url, redirect: true, open_timeout: 5, read_timeout: 5, &:read)
+          raise "empty response" if image.empty?
+          File.binwrite(target_path, image)
+          downloaded = true
+          break
+        rescue => e
+          warn "Download attempt "+(i+1).to_s+" failed for #{avatar_url}: #{e.message}"
+          sleep 1
         end
       end
+      downloaded ||= !File.size?(target_path).nil?
 
       img_src = downloaded ? "/assets/img/profiles/#{filename}" : avatar_url.to_s
 
